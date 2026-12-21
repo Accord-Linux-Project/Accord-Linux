@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b18">
+  <meta name="description" content="Accord Linux — две редакции: Standart и Mini. Просто, стабильно, понятно и предсказуемо.">
+  <title>Accord Linux — Standart и Mini</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b18; --panel: #111225; --panel2: #15172d;
+      --text: #f3f2fb; --muted: #a7a7c4; --line: rgba(159,151,225,.19);
+      --violet: #9a72ed; --blue: #667be9; --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 82% 13%, rgba(94,77,174,.19), transparent 34rem),
+        radial-gradient(ellipse at 8% 43%, rgba(48,65,143,.15), transparent 34rem), var(--bg);
+      font: 16px/1.68 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(11,11,24,.78); border-bottom: 1px solid rgba(159,151,225,.12);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:650; letter-spacing:-.015em; white-space:nowrap; }
+    .brand img { width:46px; height:46px; object-fit:contain; }
+    nav { display:flex; align-items:center; gap:30px; color:var(--muted); font-size:14px; }
+    nav a:hover, footer a:hover { color:var(--text); }
+    .nav-cta { padding:9px 16px; border:1px solid var(--line); border-radius:999px; color:var(--text); }
+    .menu { display:none; border:1px solid var(--line); background:transparent; color:white; border-radius:10px; padding:9px 12px; }
+    .hero { position:relative; overflow:hidden; padding:108px 0 84px; }
+    /* A small seasonal touch that keeps the original Accord look */
+    .holiday-garland { position:absolute; z-index:2; top:0; left:0; width:100%; height:58px; pointer-events:none; }
+    .holiday-garland svg { width:100%; height:100%; overflow:visible; }
+    .holiday-garland .wire { fill:none; stroke:rgba(207,211,235,.48); stroke-width:1.5; }
+    .holiday-garland .bulb { stroke:rgba(255,255,255,.55); stroke-width:1; }
+    .holiday-garland .bulb:nth-of-type(4n+1) { fill:#e7bd72; filter:drop-shadow(0 0 5px rgba(231,189,114,.6)); }
+    .holiday-garland .bulb:nth-of-type(4n+2) { fill:#9bc8b1; filter:drop-shadow(0 0 5px rgba(155,200,177,.55)); }
+    .holiday-garland .bulb:nth-of-type(4n+3) { fill:#b79be8; filter:drop-shadow(0 0 5px rgba(183,155,232,.55)); }
+    .holiday-garland .bulb:nth-of-type(4n) { fill:#d98e9a; filter:drop-shadow(0 0 5px rgba(217,142,154,.5)); }
+    .holiday-greeting { display:inline-flex; align-items:center; gap:9px; margin:0 0 12px; padding:7px 12px; border:1px solid rgba(198,178,132,.25); border-radius:999px; background:rgba(198,178,132,.07); color:#d9c79e; font-size:12px; letter-spacing:.025em; }
+    .holiday-greeting .star { color:#e4c985; }
+    #snowfall { position:fixed; inset:0; z-index:19; width:100%; height:100%; pointer-events:none; }
+    @media (prefers-reduced-motion: reduce) { #snowfall { display:none; } .holiday-greeting { scroll-behavior:auto; } }
+    .hero:before {
+      content:""; position:absolute; width:560px; height:560px; right:-130px; top:0;
+      border-radius:50%; background:linear-gradient(145deg, rgba(160,119,235,.16), rgba(69,91,197,.02) 70%);
+      filter:blur(8px); pointer-events:none;
+    }
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:50px; position:relative; }
+    .eyebrow { color:#b9a7ef; text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:650; }
+    h1 { font-size:clamp(48px, 7vw, 82px); line-height:1.02; letter-spacing:-.035em; margin:18px 0 22px; }
+    h1 span, .accent { background:linear-gradient(100deg,#b28af2,#7189ee); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { max-width:540px; color:var(--muted); font-size:clamp(18px,2vw,22px); line-height:1.55; margin:0 0 28px; }
+    .tagline { color:#b5acd9; letter-spacing:.22em; font-size:12px; margin:26px 0 32px; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; }
+    .btn { position:relative; display:inline-flex; align-items:center; justify-content:center; padding:13px 22px; border-radius:12px; font-weight:600; font-size:14px; transition:.2s ease; }
+    /* A light layer of snow rests on each button until it is pressed. */
+    .btn .button-snow {
+      position:absolute; z-index:2; pointer-events:none; left:12px; right:12px; top:-5px; height:9px;
+      border-radius:50% 50% 38% 38% / 80% 80% 35% 35%;
+      background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(221,232,255,.88));
+      box-shadow:0 1px 3px rgba(225,235,255,.32);
+      transform-origin:center bottom;
+    }
+    .btn .button-snow::before, .btn .button-snow::after {
+      content:""; position:absolute; border-radius:50%; background:#f7faff;
+    }
+    .btn .button-snow::before { width:4px; height:4px; left:18%; top:-2px; }
+    .btn .button-snow::after { width:3px; height:3px; right:21%; top:-1px; }
+    .btn.snow-shake { animation:button-snow-shake .34s ease; }
+    .btn.snow-shake .button-snow { animation:snow-cap-slip .32s ease forwards; }
+    .button-snowflake {
+      position:absolute; z-index:3; top:-5px; left:var(--flake-x); width:var(--flake-size); height:var(--flake-size);
+      border-radius:50%; background:rgba(245,249,255,.98); pointer-events:none;
+      box-shadow:0 0 4px rgba(220,233,255,.55);
+      animation:snow-flick .72s ease-out forwards;
+    }
+    @keyframes button-snow-shake {
+      0%,100% { transform:translateX(0) rotate(0); }
+      22% { transform:translateX(-2px) rotate(-1deg); }
+      48% { transform:translateX(2px) rotate(1deg); }
+      72% { transform:translateX(-1px) rotate(-.5deg); }
+    }
+    @keyframes snow-cap-slip {
+      0% { opacity:1; transform:translateY(0) scaleX(1); }
+      35% { opacity:1; transform:translateY(-3px) scaleX(.96); }
+      100% { opacity:0; transform:translateY(13px) scaleX(.7); }
+    }
+    @keyframes snow-flick {
+      0% { opacity:1; transform:translate(0,0) scale(1); }
+      100% { opacity:0; transform:translate(var(--flake-dx),var(--flake-dy)) scale(.45); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn.snow-shake, .btn.snow-shake .button-snow, .button-snowflake { animation:none !important; }
+    }
+    .btn.primary { background:linear-gradient(110deg,#8c68df,#596fda); box-shadow:0 10px 28px rgba(89,91,190,.18); }
+    .btn.secondary { border:1px solid rgba(166,157,226,.36); background:rgba(255,255,255,.025); }
+    .btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .hero-logo { display:flex; justify-content:center; align-items:center; min-height:390px; }
+    .hero-logo img { width:min(100%,390px); max-height:390px; object-fit:contain; filter:drop-shadow(0 22px 50px rgba(108,83,205,.18)); }
+    .section { padding:70px 0; }
+    .features { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .feature, .about-card, .terminal {
+      border:1px solid var(--line); background:linear-gradient(145deg,rgba(23,24,48,.88),rgba(15,16,32,.88));
+      border-radius:18px;
+    }
+    .feature { padding:25px 22px; min-height:178px; }
+    .feature .num { color:#9e86e7; font-size:12px; letter-spacing:.12em; }
+    .feature h3 { margin:17px 0 7px; font-size:16px; font-weight:620; }
+    .feature p { color:var(--muted); margin:0; font-size:13px; line-height:1.55; }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:44px; align-items:center; }
+    h2 { font-size:clamp(32px,4vw,48px); line-height:1.1; letter-spacing:-.025em; margin:0 0 20px; }
+    .about-copy p { color:var(--muted); max-width:520px; }
+    .terminal { padding:18px; overflow:hidden; box-shadow:0 22px 65px rgba(0,0,0,.2); }
+    .terminal-bar { display:flex; gap:7px; padding:0 0 15px; border-bottom:1px solid var(--line); }
+    .dot { width:9px; height:9px; border-radius:50%; background:#8d6fe2; }
+    .dot:nth-child(2) { background:#687edb; } .dot:nth-child(3) { background:#8790d7; }
+    pre { margin:0; padding:18px 4px 8px; white-space:pre-wrap; color:#b6b9e8; font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .prompt { color:#86cba5; } .cmd { color:#a68cf0; }
+    .edition-downloads { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:22px; }
+    .edition-download { padding:23px; border:1px solid var(--line); border-radius:16px; background:rgba(20,21,43,.72); text-align:left; }
+    .edition-download h3 { margin:0 0 6px; font-size:19px; }
+    .edition-download p { margin:0 0 16px; color:var(--muted); font-size:13px; }
+    .btn.disabled { width:100%; color:#85839e; border:1px solid rgba(160,154,195,.2); cursor:not-allowed; pointer-events:none;
+      background:repeating-linear-gradient(135deg,rgba(132,126,166,.13) 0,rgba(132,126,166,.13) 7px,rgba(31,31,53,.42) 7px,rgba(31,31,53,.42) 14px);
+      box-shadow:none; }
+    .download-note { color:#b8a7eb !important; font-weight:600; margin-top:24px !important; }
+    .download { text-align:center; padding:76px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:linear-gradient(100deg,rgba(92,75,165,.08),rgba(53,78,157,.08)); }
+    .download p { color:var(--muted); margin:0 auto 25px; max-width:540px; }
+    footer { padding:26px 0; color:var(--muted); font-size:13px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .footer-brand { display:flex; align-items:center; gap:10px; color:var(--text); font-weight:600; }
+    .footer-brand img { width:32px; height:32px; object-fit:contain; }
+    .footer-links { display:flex; gap:22px; }
+
+    /* Readability and a calmer editorial rhythm */
+    p, h1, h2, h3, a, span { overflow-wrap: break-word; }
+    p { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+    .lead { line-height:1.62; }
+    .feature h3 { line-height:1.35; }
+    .feature p { line-height:1.7; }
+    .about-copy p { line-height:1.8; }
+    .brand span { letter-spacing:-.01em; }
+    .hero-logo img { filter:drop-shadow(0 18px 34px rgba(108,83,205,.12)); }
+    .feature, .about-card, .terminal, .edition-download { border-radius:14px; }
+    .feature, .edition-download { background:rgba(19,20,40,.72); }
+    @media (max-width:650px) { h1 { line-height:1.08; } .lead { font-size:18px; } .tagline { line-height:1.8; } }
+    @media (max-width:850px) {
+      nav { gap:16px; } .hero-grid { gap:20px; } .features { grid-template-columns:repeat(2,1fr); }
+      .hero-logo { min-height:280px; } .hero-logo img { max-width:290px; }
+    }
+    @media (max-width:650px) {\n      .editions { grid-template-columns:1fr !important; }
+      .wrap { width:min(100% - 32px,var(--max)); } .nav { min-height:66px; }
+      .menu { display:block; } nav { display:none; position:absolute; top:66px; left:0; right:0; padding:18px 22px 22px; background:#101124; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; }
+      nav.open { display:flex; } .nav-cta { text-align:center; }
+      .hero { padding:70px 0 48px; } .hero-grid { grid-template-columns:1fr; }
+      .hero-logo { grid-row:1; min-height:210px; } .hero-logo img { max-width:220px; max-height:220px; }
+      h1 { margin-top:10px; } .tagline { letter-spacing:.14em; }
+      .features { grid-template-columns:1fr 1fr; gap:10px; } .feature { padding:18px 15px; min-height:160px; }
+      .about-grid { grid-template-columns:1fr; gap:25px; } .section { padding:48px 0; }
+    }
+    @media (max-width:650px) { .edition-downloads { grid-template-columns:1fr; } }
+    @media (max-width:390px) { .features { grid-template-columns:1fr; } .actions .btn { width:100%; } }
+  </style>
+</head>
+<body>
+<canvas id="snowfall" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><img src="accord-logo.png" alt="Логотип Accord Linux"><span>Accord Linux</span></a>
+    <button class="menu" id="menu" aria-label="Открыть меню" aria-expanded="false">Меню</button>
+    <nav id="nav">
+      <a href="#home">Главная</a><a href="#editions">Редакции</a><a href="#features">Особенности</a><a href="#about">О проекте</a>
+      <a href="#download">Скачать</a><a href="https://t.me/vexora_news" target="_blank" rel="noopener">Новости</a>
+      <a class="nav-cta" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="holiday-garland" aria-hidden="true">
+      <svg viewBox="0 0 1200 58" preserveAspectRatio="none">
+        <path class="wire" d="M0 5 C180 68 300 5 450 25 S760 58 900 20 S1080 2 1200 18" />
+        <circle class="bulb" cx="72" cy="26" r="4"/><circle class="bulb" cx="174" cy="39" r="4"/><circle class="bulb" cx="278" cy="36" r="4"/><circle class="bulb" cx="385" cy="23" r="4"/><circle class="bulb" cx="492" cy="29" r="4"/><circle class="bulb" cx="600" cy="43" r="4"/><circle class="bulb" cx="708" cy="43" r="4"/><circle class="bulb" cx="818" cy="34" r="4"/><circle class="bulb" cx="922" cy="18" r="4"/><circle class="bulb" cx="1028" cy="10" r="4"/><circle class="bulb" cx="1125" cy="14" r="4"/>
+      </svg>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="holiday-greeting"><span class="star">✦</span> С наступающим 2027 годом!</div>
+        <div class="eyebrow">Операционная система</div>
+        <h1>Accord <span>Linux</span></h1>
+        <p class="lead">Своя система. Свой подход. Больше свободы для тех, кто хочет понимать и контролировать свою ОС.</p>
+        <div class="tagline">БОЛЬШЕ, ЧЕМ ПРОСТО LINUX</div>
+        <div class="actions">
+          <a class="btn primary" href="#download">Скачать Accord Linux</a>
+          <a class="btn secondary" href="#about">О проекте</a>
+        </div>
+      </div>
+      <div class="hero-logo"><img src="accord-logo.png" alt="Эмблема Accord Linux"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <div class="features">
+      <article class="feature"><div class="num">01 / ПРОСТОТА</div><h3>Легко для пользователя</h3><p>Понятная система, с которой удобно начинать и работать каждый день.</p></article>
+      <article class="feature"><div class="num">02 / СТАБИЛЬНОСТЬ</div><h3>Надёжная работа</h3><p>Предсказуемое поведение системы и внимание к качеству.</p></article>
+      <article class="feature"><div class="num">03 / ПОНЯТНОСТЬ</div><h3>Без лишней сложности</h3><p>Прозрачный подход к устройству системы и её возможностям.</p></article>
+      <article class="feature"><div class="num">04 / ПРЕДСКАЗУЕМОСТЬ</div><h3>Контроль и ясность</h3><p>Пользователь понимает, как устроена система и чего от неё ожидать.</p></article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="about">
+    <div class="about-copy" style="margin-bottom:34px">
+      <div class="eyebrow">Две редакции · одна философия</div>
+      <h2>Выбери свой <span class="accent">Accord</span></h2>
+      <p>Accord Linux придерживается простого принципа: система должна быть лёгкой для пользователя, стабильной, понятной и предсказуемой. Для разных задач проект развивается в двух редакциях.</p>
+    </div>
+
+    <div class="features editions" id="editions" style="grid-template-columns:repeat(2,1fr); margin-bottom:34px">
+      <article class="feature" style="min-height:0">
+        <div class="num">ОСНОВНАЯ РЕДАКЦИЯ</div>
+        <h3 style="font-size:23px">Accord Linux Standart</h3>
+        <p>Собственная база на основе Linux From Scratch (LFS). Редакция для повседневного использования с собственным развитием системных компонентов.</p>
+        <p style="margin-top:14px"><strong>В выпуске 0.1:</strong> GNOME и axpm — пакетный менеджер в рамках сотрудничества с <strong>@Arct1c14</strong>.</p>
+      </article>
+      <article class="feature" style="min-height:0">
+        <div class="num">ОБЛЕГЧЁННАЯ РЕДАКЦИЯ</div>
+        <h3 style="font-size:23px">Accord Linux Mini</h3>
+        <p>Основана на Alpine Linux и ориентирована на более лёгкую систему.</p>
+        <p style="margin-top:14px"><strong>Основные варианты окружения:</strong> LXQt, Fluxbox и XFCE.</p>
+      </article>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <div class="eyebrow">Разработка</div>
+        <h2>Собственные <span class="accent">инструменты</span></h2>
+        <p><strong>AXM (Accord X Manager)</strong> — собственный пакетный менеджер, который сейчас находится в разработке. В выпуск 0.1 он не войдёт.</p>
+        <p><strong>Accord DE</strong> — собственное рабочее окружение, пока разрабатывается и не будет включено в 0.1.</p>
+        <p><strong>AWM (AccordWM)</strong> — оконный менеджер проекта. Он также находится в разработке и не войдёт в 0.1.</p>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+        <pre><span class="prompt">accord@linux:~$</span> <span class="cmd">accord-info</span>
+
+Accord Linux
+├── Standart
+│   ├── Base: LFS
+│   ├── Desktop: GNOME (0.1)
+│   └── Package tool: axpm (0.1)
+│
+└── Mini
+    ├── Base: Alpine Linux
+    └── Desktops: LXQt / Fluxbox / XFCE
+
+<span class="cmd">In development:</span>
+  AXM · Accord DE · AWM
+
+<span class="prompt">accord@linux:~$</span> <span class="cmd">_</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="eyebrow">Скоро релиз</div>
+      <h2>Выбери свою редакцию</h2>
+      <p>Мы готовим первый выпуск Accord Linux. Для Standart и Mini появятся отдельные образы и отдельные ссылки на загрузку.</p>
+      <div class="edition-downloads">
+        <article class="edition-download">
+          <h3>Accord Linux Standart</h3>
+          <p>Собственная база LFS · GNOME · axpm</p>
+          <span class="btn disabled" aria-disabled="true">Скачать Standart — скоро</span>
+        </article>
+        <article class="edition-download">
+          <h3>Accord Linux Mini</h3>
+          <p>Alpine Linux · LXQt / Fluxbox / XFCE</p>
+          <span class="btn disabled" aria-disabled="true">Скачать Mini — скоро</span>
+        </article>
+      </div>
+      <p class="download-note">Дистрибутивы уже на финишной прямой! Кнопки скачивания пока отдыхают — скоро включим.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn secondary" href="https://t.me/vexora_news" target="_blank" rel="noopener">Следить за новостями</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="#home"><img src="accord-logo.png" alt=""><span>Accord Linux</span></a>
+    <span>© 2026 Accord Linux</span>
+    <div class="footer-links"><a href="https://t.me/vexora_news" target="_blank" rel="noopener">Telegram</a><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a><a href="#home">Наверх ↑</a></div>
+  </div>
+</footer>
+<script>
+  // Lightweight snowfall: decorative only, and disabled for reduced-motion users.
+  const snowCanvas = document.getElementById('snowfall');
+  const snowCtx = snowCanvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let flakes = [];
+  function resizeSnow() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    snowCanvas.width = Math.floor(window.innerWidth * dpr);
+    snowCanvas.height = Math.floor(window.innerHeight * dpr);
+    snowCanvas.style.width = window.innerWidth + 'px';
+    snowCanvas.style.height = window.innerHeight + 'px';
+    snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({length: Math.min(75, Math.floor(window.innerWidth / 17))}, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 0.8 + Math.random() * 2,
+      speed: 0.35 + Math.random() * 0.75,
+      drift: (Math.random() - 0.5) * 0.35,
+      opacity: 0.25 + Math.random() * 0.45
+    }));
+  }
+  function drawSnow() {
+    if (reduceMotion) return;
+    snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (const f of flakes) {
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(235,240,255,${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speed;
+      f.x += f.drift;
+      if (f.y > window.innerHeight + 5) { f.y = -5; f.x = Math.random() * window.innerWidth; }
+      if (f.x < -5) f.x = window.innerWidth + 5;
+      if (f.x > window.innerWidth + 5) f.x = -5;
+    }
+    requestAnimationFrame(drawSnow);
+  }
+  if (!reduceMotion) { resizeSnow(); drawSnow(); window.addEventListener('resize', resizeSnow, {passive:true}); }
+
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('nav');
+  menu.addEventListener('click', () => {
+    const opened = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(opened));
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Pressing a button shakes its little snow cap loose.
+  document.querySelectorAll('.btn').forEach(button => {
+    const cap = document.createElement('span');
+    cap.className = 'button-snow';
+    cap.setAttribute('aria-hidden', 'true');
+    button.appendChild(cap);
+
+    if (button.classList.contains('disabled') || reduceMotion) return;
+    button.addEventListener('click', () => {
+      button.classList.remove('snow-shake');
+      button.querySelectorAll('.button-snowflake').forEach(flake => flake.remove());
+      // Restart the short animation on repeated presses.
+      void button.offsetWidth;
+      button.classList.add('snow-shake');
+      for (let i = 0; i < 9; i++) {
+        const flake = document.createElement('i');
+        flake.className = 'button-snowflake';
+        flake.setAttribute('aria-hidden', 'true');
+        flake.style.setProperty('--flake-x', `${8 + Math.random() * 84}%`);
+        flake.style.setProperty('--flake-size', `${2 + Math.random() * 3}px`);
+        flake.style.setProperty('--flake-dx', `${(Math.random() - .5) * 46}px`);
+        flake.style.setProperty('--flake-dy', `${10 + Math.random() * 19}px`);
+        button.appendChild(flake);
+        window.setTimeout(() => flake.remove(), 800);
+      }
+      window.setTimeout(() => button.classList.remove('snow-shake'), 380);
+    });
+  });
+</script>
+</body>
+</html>
